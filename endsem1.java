@@ -19,19 +19,113 @@
 //     }
 // }
 
+//Write a Java program that reverses a given string using a recursive method.
+
+// import java.util.Scanner;
+
+// public class endsem1 {
+//     static String reverseWord(String str){
+//         if(str.isEmpty()){
+//             return str ;
+//         }
+//         else{
+//             return reverseWord(str.substring(1)) + str.charAt(0);
+//             }
+//     }
+//     public static void main(String[] args){
+//         Scanner sc = new Scanner(System.in);
+
+//         System.out.println("Enter the string you want to reverse : ");
+//         String str = sc.nextLine();
+
+//         System.out.println("the reverse of the given string is : " + reverseWord(str) );
+
+//     }
+// }
+
+// Write a Java program that computes the sum of all elements in an integer array using a recursive method.
+
+// class endsem1 {
+//     static int arraySum(int[] arr, int index){
+//         if(index== arr.length){ // base case
+//             return 0 ;
+//         }
+//         else{
+//             return arr[index] + arraySum(arr, index+1);
+//         }
+// }
+// public static void main(String[] args){
+//         int[] number = { 10, 20,30,40,50};
+//         System.out.println("the sum of all the values of aray :" + arraySum(number, 0));
+// }
+// }
+
+// Write a Java program that counts how many zeros appear in a positive integer using recursion.
+
+// class endsem1 {
+//     static int countZeros(int n) {
+//         if (n == 0) {
+//             return 1;
+//         }
+//         if (n < 10) {
+//             return 0;
+//         } else {
+//             int count = (n % 10 == 0) ? 1 : 0;
+//             return count + countZeros(n / 10);
+//         }
+//     }
+
+//     public static void main(String[] args) {
+//         System.out.println("the numer of zeros are :" + countZeros(40000));
+//     }
+
+// }
+
+        //Write a Java program that prints the binary representation of a positive decimal integer using a recursive method.
+
+// class endsem1 {
+//     static void binary(int n){
+//         if(n==0){
+//             return ;
+//         }
+//         else {
+//             binary(n/2);
+//             System.out.println(n%2);
+//         }
+//     }
+
+//     public static void main(String[] args){
+//         System.out.println("the binary of 13 is :" );
+//         binary(13);
 
 
-    //Write a Java program that reverses a given string using a recursive method.
+//         System.out.println("The binary of 23 is :");
+//         binary(23);
+//     }
+// }
 
-import java.util.Scanner;
+        //Write a Java program that searches for a target value in a sorted integer array using recursive binary search and returns its index (or -1 if not found).
 
-public class endsem1 {
-    static String reverseWord(String str){
-        if(str.isEmpty()){
-            return str ;
+class endsem1{
+    static int shortest(int[] arr ,int low ,int high , int target){
+        if(low>high){
+            return -1 ;
+        };
+        int mid = low + (high-low)/2;
+
+        if(arr[mid]== target){
+            return mid ;
+        }
+        else if (target < arr[mid]){
+            return shortest(arr, low, mid -1 , target );
         }
         else{
-            return reverseWord(str.substring(1)) + str.charAt(0);
-            }
+            return shortest(arr, mid +1, high , target);
+        }
+    }
+    public static void main (String[] args){
+        int[] arr = {3, 8, 15, 23, 42, 56, 71};
+        System.out.println("the index of 1 is :" + shortest(arr, 0, arr.length -1, 71));
+        System.out.println("the index of 1 is :" + shortest(arr, 0, arr.length -1, 15));
     }
 }
