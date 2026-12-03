@@ -106,26 +106,86 @@
 
         //Write a Java program that searches for a target value in a sorted integer array using recursive binary search and returns its index (or -1 if not found).
 
-class endsem1{
-    static int shortest(int[] arr ,int low ,int high , int target){
-        if(low>high){
-            return -1 ;
-        };
-        int mid = low + (high-low)/2;
+// class endsem1{
+//     static int shortest(int[] arr ,int low ,int high , int target){
+//         if(low>high){
+//             return -1 ;
+//         };
+//         int mid = low + (high-low)/2;
 
-        if(arr[mid]== target){
-            return mid ;
+//         if(arr[mid]== target){
+//             return mid ;
+//         }
+//         else if (target < arr[mid]){
+//             return shortest(arr, low, mid -1 , target );
+//         }
+//         else{
+//             return shortest(arr, mid +1, high , target);
+//         }
+//     }
+//     public static void main (String[] args){
+//         int[] arr = {3, 8, 15, 23, 42, 56, 71};
+//         System.out.println("the index of 1 is :" + shortest(arr, 0, arr.length -1, 71));
+//         System.out.println("the index of 1 is :" + shortest(arr, 0, arr.length -1, 15));
+//     }
+// }
+
+        // Write a Java program that finds and returns the largest element in an integer array using a recursive method.
+
+// class endsem1 {
+//     static int largestElem(int[] arr , int index){
+//         if(index== arr.length -1){
+//             return arr[index] ;
+//         }
+//         else {
+//             int maxOfrest = largestElem(arr, index+1);
+//             return Math.max(arr[index] , maxOfrest);
+//         }
+//     }
+
+//     public static  void main (String[] args){
+//         int[] arr = {4 ,79,31,56,43,9};
+//         System.out.println("the larget number from the array is :" + largestElem(arr, 0));
+//     }
+// }
+
+
+        // Write a Java program with a recursive boolean method isSorted() that checks whether an integer array is sorted in ascending order.
+
+// class endsem1{
+//     static boolean isShorted(int[] arr , int index){
+//         if(index >= arr.length - 1){
+//             return true ;
+//         }
+//         if( arr[index] > arr[index + 1]){
+//             return false;
+//         }
+//         return isShorted(arr , index+1);
+//     }
+//     public static void main(String[] args){
+//         int[]a = {2, 5, 8, 12, 19};
+//         int[] b = {2, 9, 4, 12, 19};
+//         System.out.println("Array is shorted ? " + isShorted(a, 0));
+//         System.out.println("Array is shorted ? " + isShorted(b, 0));
+//     }
+// }
+
+
+        // Write a Java program that counts how many times a target character appears in a given string using recursion.
+
+class endsem1{
+    static int count(String str , char target ){
+        if(str.isEmpty()){
+            return 0 ;
         }
-        else if (target < arr[mid]){
-            return shortest(arr, low, mid -1 , target );
-        }
-        else{
-            return shortest(arr, mid +1, high , target);
+        else {
+            int match = (str.charAt(0)==target) ? 1 : 0 ;
+            return match + count(str.substring(1), target);
         }
     }
-    public static void main (String[] args){
-        int[] arr = {3, 8, 15, 23, 42, 56, 71};
-        System.out.println("the index of 1 is :" + shortest(arr, 0, arr.length -1, 71));
-        System.out.println("the index of 1 is :" + shortest(arr, 0, arr.length -1, 15));
+    public static void main(String[] args){
+        String str = "nilesh is my name" ;
+        System.out.println(" the numner of n is : " + count(str, 'n'));
+        System.out.println(" the numner of n is : " + count(str, 'm'));
     }
 }
